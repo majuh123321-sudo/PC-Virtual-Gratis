@@ -1,0 +1,49 @@
+
+name: PC Virtual Gratis
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  ambiente:
+    name: Preparar ambiente Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Baixar arquivos
+        uses: actions/checkout@v4
+
+      - name: Atualizar pacotes
+        run: |
+          sudo apt-get update
+
+      - name: Instalar ferramentas
+        run: |
+          sudo apt-get install -y \
+            curl \
+            git \
+            unzip \
+            htop \
+            nano
+
+      - name: Mostrar sistema
+        run: |
+          echo "Sistema operacional:"
+          cat /etc/os-release
+          echo "Processador:"
+          nproc
+          lscpu | head -n 15
+          echo "Memoria:"
+          free -h
+          echo "Armazenamento:"
+          df -h /
+
+      - name: Verificar ferramentas
+        run: |
+          git --version
+          curl --version | head -n 1
+          echo "Ambiente pronto!"
+          echo "Este ambiente e temporario."
